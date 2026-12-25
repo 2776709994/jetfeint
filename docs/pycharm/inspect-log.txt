@@ -1,0 +1,14 @@
+正在启动 PyCharm 2025.3.1 (build PY-253.29346.142)…完成。
+正在打开项目…
+完成。
+正在初始化项目…Loaded the 'Default' profile from the file 'C:\Users\LINJH\AppData\Roaming\JetBrains\PyCharm2025.3\inspection\Default.xml'
+完成。
+正在使用 'Default' 配置文件进行检查
+
+正在扫描作用域…
+分析代码 …\cards.js
+分析代码 …\test_cards.py
+分析代码 …\build.py
+
+完成。
+

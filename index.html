@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JETFEINT — reaction arena</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070a1a;color:#eff7ff;font:16px system-ui,sans-serif;touch-action:manipulation;user-select:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+main{width:min(1100px,94%);margin:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:16px 0;gap:16px}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.logo,h1,.points,.stamp{font:italic 1000 clamp(32px,6vw,88px)/1 Arial,sans-serif;letter-spacing:-.06em}
+.logo{font-size:27px}.logo span{color:#67f5ff}
+label,small,.bar,footer,.tag{font:bold 13px/1.4 monospace;letter-spacing:1.4px;text-transform:uppercase}
+button,a{font:700 15px system-ui;color:inherit;cursor:pointer;border:1px solid #616789;background:#12162a;border-radius:10px;padding:11px 16px;text-decoration:none}
+button:hover,a:hover{border-color:white;filter:brightness(1.2)}
+button:focus-visible,a:focus-visible{outline:3px solid #fff}
+.arena{border:1px solid #55628e;border-radius:26px;overflow:hidden;background:linear-gradient(110deg,#172049c9,#070a1b88);box-shadow:0 24px 80px #0005}
+.bar{padding:15px 26px;background:#080e23af;color:#d7dcff;display:flex;justify-content:space-between}
+#meter{height:4px;background:linear-gradient(to right,#64f6ff,#ae9fff,#ff9477);width:0}
+#signal{height:clamp(200px,35vh,346px);display:grid;text-align:center;align-content:center;justify-items:center;padding:10px}
+#signal p{margin:8px 0;font-size:clamp(14px,1.7vw,20px);color:#d4dcff}
+h1{margin:6px 0 12px;text-transform:uppercase}small{color:#b3bef9}.go{color:#afff6b}.stop{color:#ff856e}
+#signal.green{background:radial-gradient(ellipse,#71fb443f,transparent 68%)}#signal.red{background:radial-gradient(ellipse,#ff4a5455,transparent 70%)}
+#signal.green h1,#signal.red h1{font-size:clamp(68px,10vw,120px)}
+nav{display:flex;gap:10px;justify-content:center;margin-top:12px}
+.main{background:#bcfa69;color:#10152a;border:0;padding:13px 27px}
+.pads{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 16px 16px}
+.pad{--c:#60f4ff;background:linear-gradient(150deg,#12587388,#0b1930ea);color:var(--c);text-align:left;border:1px solid #3cbedfcc;padding:18px 24px;position:relative;overflow:hidden;border-radius:18px;touch-action:none}
+.pad+button{--c:#ff9e73;background:linear-gradient(150deg,#79334688,#27132bea);border-color:#f98866aa}
+.pad.lit{box-shadow:inset 0 0 46px #ffffff50}
+.points{font-size:clamp(34px,5vw,65px);color:white;display:block;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+kbd{display:inline-block;background:var(--c);color:#112037;box-shadow:0 4px 0 #0005;border-radius:8px;padding:5px 14px;font:bold 22px monospace}
+.status{font:bold clamp(13px,1.6vw,19px) monospace;min-height:24px;margin:6px 0}
+.track{height:53px;position:relative;background:repeating-linear-gradient(90deg,transparent 0 24px,#ffffff15 24px 26px) center/100% 3px no-repeat}
+.ship{width:68px;position:absolute;left:0;top:6px;transition:left .28s ease-out;filter:drop-shadow(0 0 8px currentColor)}
+footer{color:#c1c8e2;font-size:12px}.tag{font-size:14px}.rank{display:grid;grid-template-columns:48px 1fr 1fr 1fr;align-items:center;padding:13px 22px;gap:8px;border-bottom:1px solid #ffffff1f;font:bold 17px monospace}.rank:first-child{color:#bafa71}.rank b{text-align:right}.muted{color:#a5b5df}
+[hidden]{display:none!important}
+@media(max-width:650px){main{gap:10px}.pads{gap:6px;padding:0 6px 8px}.pad{padding:12px 9px}.bar{padding:12px}.logo{font-size:22px}button,a{padding:9px 10px;font-size:13px}.main{padding:11px 14px}.tag,small,.bar,footer{font-size:11px;letter-spacing:.5px}kbd{font-size:16px;padding:5px 8px}.ship{width:45px}.track{height:38px}.rank{grid-template-columns:25px 1fr 1fr 1fr;padding:10px;font-size:13px}#signal{height:255px}h1{font-size:38px}header{gap:5px}.status{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.ship{transition:none}}
+</style>
+<canvas id="sky"></canvas>
+<main>
+<header><div class="logo">JET<span>FEINT</span> ///</div><div class="row"><button id="sound">Audio off</button><button id="reset">Reset</button><a id="board" href="?board=1" target="_blank">Live board ↗</a></div></header>
+<div class="arena" id="game">
+<div class="bar"><span id="stage">REFLEX DUEL</span><span id="timer">12 SIGNALS / 29 S</span></div><div id="meter"></div>
+<div id="signal" aria-live="polite"></div>
+<div class="pads"><button class="pad" id="p0"></button><button class="pad" id="p1"></button></div>
+</div>
+<section id="leaders" class="arena" hidden></section>
+<footer><span id="record"></span><span id="help">One press per signal · Early / false −250 · Hold +100</span></footer>
+</main>
+<script src="cards.js"></script><script src="game.js"></script></html>

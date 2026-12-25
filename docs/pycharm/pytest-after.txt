@@ -1,0 +1,20 @@
+##teamcity[enteredTheMatrix timestamp='2026-12-25T19:51:20.384']
+Launching pytest with arguments -q test_cards.py --no-header --no-summary -q in D:\money2\JetFeint
+
+============================= test session starts =============================
+collecting ... ##teamcity[testCount timestamp='2026-12-25T19:51:20.419' count='3']
+collected 3 items
+
+test_cards.py::test_rules ##teamcity[testSuiteStarted timestamp='2026-12-25T19:51:20.421' locationHint='python<D:\money2\JetFeint>://test_cards' name='test_cards' nodeId='1' parentNodeId='0']
+##teamcity[testStarted timestamp='2026-12-25T19:51:20.421' captureStandardOutput='false' lineno='3' locationHint='python<D:\money2\JetFeint>://test_cards.test_rules' metainfo='test_rules' name='test_rules' nodeId='2' parentNodeId='1' path='D:\money2\JetFeint\test_cards.py']
+PASSED                                         [ 33%]##teamcity[testFinished timestamp='2026-12-25T19:51:20.421' duration='3' locationHint='python<D:\money2\JetFeint>://test_cards.test_rules' name='test_rules' nodeId='2' parentNodeId='1']
+
+test_cards.py::test_no_free_turns ##teamcity[testStarted timestamp='2026-12-25T19:51:20.421' captureStandardOutput='false' lineno='6' locationHint='python<D:\money2\JetFeint>://test_cards.test_no_free_turns' metainfo='test_no_free_turns' name='test_no_free_turns' nodeId='3' parentNodeId='1' path='D:\money2\JetFeint\test_cards.py']
+PASSED                                 [ 66%]##teamcity[testFinished timestamp='2026-12-25T19:51:20.426' duration='2' locationHint='python<D:\money2\JetFeint>://test_cards.test_no_free_turns' name='test_no_free_turns' nodeId='3' parentNodeId='1']
+
+test_cards.py::test_reproduce ##teamcity[testStarted timestamp='2026-12-25T19:51:20.426' captureStandardOutput='false' lineno='10' locationHint='python<D:\money2\JetFeint>://test_cards.test_reproduce' metainfo='test_reproduce' name='test_reproduce' nodeId='4' parentNodeId='1' path='D:\money2\JetFeint\test_cards.py']
+PASSED                                     [100%]##teamcity[testFinished timestamp='2026-12-25T19:51:20.432' duration='4' locationHint='python<D:\money2\JetFeint>://test_cards.test_reproduce' name='test_reproduce' nodeId='4' parentNodeId='1']
+##teamcity[testSuiteFinished timestamp='2026-12-25T19:51:20.451' name='test_cards' nodeId='1' parentNodeId='0']
+
+
+======================== 3 passed, 1 warning in 0.03s =========================

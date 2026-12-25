@@ -1,0 +1,21 @@
+##teamcity[enteredTheMatrix timestamp='2026-12-25T19:51:10.595']
+Launching pytest with arguments -q test_cards.py --no-header --no-summary -q in D:\money2\JetFeint
+
+============================= test session starts =============================
+collecting ... ##teamcity[testCount timestamp='2026-12-25T19:51:10.708' count='3']
+collected 3 items
+
+test_cards.py::test_rules ##teamcity[testSuiteStarted timestamp='2026-12-25T19:51:10.714' locationHint='python<D:\money2\JetFeint>://test_cards' name='test_cards' nodeId='1' parentNodeId='0']
+##teamcity[testStarted timestamp='2026-12-25T19:51:10.714' captureStandardOutput='false' lineno='3' locationHint='python<D:\money2\JetFeint>://test_cards.test_rules' metainfo='test_rules' name='test_rules' nodeId='2' parentNodeId='1' path='D:\money2\JetFeint\test_cards.py']
+PASSED                                         [ 33%]##teamcity[testFinished timestamp='2026-12-25T19:51:10.716' duration='1' locationHint='python<D:\money2\JetFeint>://test_cards.test_rules' name='test_rules' nodeId='2' parentNodeId='1']
+
+test_cards.py::test_no_free_turns ##teamcity[testStarted timestamp='2026-12-25T19:51:10.716' captureStandardOutput='false' lineno='6' locationHint='python<D:\money2\JetFeint>://test_cards.test_no_free_turns' metainfo='test_no_free_turns' name='test_no_free_turns' nodeId='3' parentNodeId='1' path='D:\money2\JetFeint\test_cards.py']
+FAILED                                 [ 66%]##teamcity[testFailed timestamp='2026-12-25T19:51:10.891' actual='{1}' details='def test_no_free_turns():|n        for column in zip(*make_cards()):|n>           assert {go for delay,go in column} == {0,1}|nE           assert {1} == {0, 1}|nE             |nE             Extra items in the right set:|nE             0|nE             |nE             Full diff: (-: missing in left side, +: extra in left side)|nE               {|nE             -     0,|nE                   1,|nE               }|n|ntest_cards.py:8: AssertionError' expected='{0, 1}' locationHint='python<D:\money2\JetFeint>://test_cards.test_no_free_turns' message='test_cards.py:5 (test_no_free_turns)|n{1} != {0, 1}|n' name='test_no_free_turns' nodeId='3' parentNodeId='1' type='comparisonFailure']
+##teamcity[testFinished timestamp='2026-12-25T19:51:10.891' duration='1' locationHint='python<D:\money2\JetFeint>://test_cards.test_no_free_turns' name='test_no_free_turns' nodeId='3' parentNodeId='1']
+
+test_cards.py::test_reproduce ##teamcity[testStarted timestamp='2026-12-25T19:51:10.891' captureStandardOutput='false' lineno='10' locationHint='python<D:\money2\JetFeint>://test_cards.test_reproduce' metainfo='test_reproduce' name='test_reproduce' nodeId='4' parentNodeId='1' path='D:\money2\JetFeint\test_cards.py']
+PASSED                                     [100%]##teamcity[testFinished timestamp='2026-12-25T19:51:10.893' duration='1' locationHint='python<D:\money2\JetFeint>://test_cards.test_reproduce' name='test_reproduce' nodeId='4' parentNodeId='1']
+##teamcity[testSuiteFinished timestamp='2026-12-25T19:51:10.912' name='test_cards' nodeId='1' parentNodeId='0']
+
+
+=================== 1 failed, 2 passed, 1 warning in 0.20s ====================

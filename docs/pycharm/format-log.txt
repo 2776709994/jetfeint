@@ -1,0 +1,4 @@
+PyCharm 2025.3.1, build PY-253.29346.142 Formatter
+Formatting D:/money2/JetFeint/build.py...
+1 file(s) scanned.
+1 file(s) formatted.
