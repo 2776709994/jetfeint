@@ -248,7 +248,7 @@ def build_segments():
         else:
             cap_png = WORK / f"cap_{i}.png"
             make_cap_png(s["cap"], cap_png)
-            fc = "[0:v]scale=1280:600:force_original_aspect_ratio=decrease,pad=1280:600:(ow-iw)/2:(oh-ih)/2:color=0x070a1a,setsar=1[top];[top][1:v]overlay=0:600,format=yuv420p[v]"
+            fc = "[0:v]scale=1280:600:force_original_aspect_ratio=decrease,pad=1280:600:(ow-iw)/2:(oh-ih)/2:color=0x070a1a,pad=1280:720:0:0:color=0x070a1a,setsar=1[top];[top][1:v]overlay=0:600,format=yuv420p[v]"
             cmd = [FF, "-y", "-v", "error", "-ss", str(s["start"]), "-i", s["src"]]
             if dur > s["max_len"]:
                 cmd += ["-t", str(s["max_len"])]
